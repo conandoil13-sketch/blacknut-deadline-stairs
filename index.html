@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>블랙넛의 납기런</title>
+    <meta
+      name="description"
+      content="납기일이 차오르기 전에 끝없이 계단을 오르는 밈 감성 모바일 웹게임"
+    />
+    <link rel="stylesheet" href="./styles/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-frame" aria-label="블랙넛의 납기런 게임 화면">
+        <header class="hud">
+          <div class="hud__item">
+            <span class="hud__label">현재 계단 수</span>
+            <strong class="hud__value" data-current-score>0</strong>
+          </div>
+          <div class="hud__item">
+            <span class="hud__label">최고기록</span>
+            <strong class="hud__value" data-best-score>24</strong>
+          </div>
+        </header>
+
+        <section class="game-stage" aria-label="게임 영역">
+          <div class="stage-noise" aria-hidden="true"></div>
+          <div class="stage-flash" aria-hidden="true"></div>
+
+          <div class="stairs-field" aria-hidden="true" data-stairs-field></div>
+
+          <div class="player-slot" aria-label="플레이어 영역" data-player-area></div>
+
+          <p class="input-indicator" aria-live="polite" data-input-indicator>
+            입력 대기 중
+          </p>
+
+          <div class="touch-controls" aria-hidden="true">
+            <button
+              class="touch-zone touch-zone--left"
+              type="button"
+              data-input-zone="left"
+              tabindex="-1"
+            >
+              LEFT
+            </button>
+            <button
+              class="touch-zone touch-zone--right"
+              type="button"
+              data-input-zone="right"
+              tabindex="-1"
+            >
+              RIGHT
+            </button>
+          </div>
+
+          <div class="deadline-bar" aria-label="납기일 바 영역" data-deadline-bar>
+            <div class="deadline-bar__glow" aria-hidden="true"></div>
+            <div class="deadline-bar__fill" data-deadline-fill>
+              <div class="deadline-bar__surface" aria-hidden="true"></div>
+              <div class="deadline-bar__ticker" data-deadline-ticker></div>
+            </div>
+            <div class="deadline-bar__text">납기일 상승 중</div>
+          </div>
+        </section>
+
+        <section class="overlay overlay--start" data-overlay="start">
+          <div class="overlay__card">
+            <p class="overlay__eyebrow">MEME RUNNER</p>
+            <h1 class="overlay__title">블랙넛의 납기런</h1>
+            <p class="overlay__description">
+              납기일이 차오르기 전에 계속 올라가세요
+            </p>
+            <p class="overlay__hint">
+              왼쪽/오른쪽을 번갈아 눌러 계단을 오르세요
+            </p>
+            <button class="overlay__button" type="button" data-start-button>
+              시작
+            </button>
+          </div>
+        </section>
+
+        <section class="overlay overlay--gameover is-hidden" data-overlay="gameover">
+          <div class="overlay__card overlay__card--danger">
+            <p class="overlay__eyebrow">GAME OVER</p>
+            <img
+              class="overlay__figure overlay__figure--cry"
+              src="./assets/images/blacknut_cry.png"
+              alt="우는 블랙넛"
+            />
+            <h2 class="overlay__title" data-gameover-title>납기일에 붙잡혔습니다</h2>
+            <p class="overlay__description" data-gameover-summary>
+              최종 기록: 0계단
+            </p>
+            <dl class="result-board">
+              <div class="result-board__row">
+                <dt>최종 계단 수</dt>
+                <dd data-final-score>0</dd>
+              </div>
+              <div class="result-board__row">
+                <dt>최고기록</dt>
+                <dd data-final-best>24</dd>
+              </div>
+            </dl>
+            <button class="overlay__button overlay__button--ghost" type="button" data-restart-button>
+              다시하기
+            </button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
